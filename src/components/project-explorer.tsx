@@ -9,20 +9,34 @@ import { Timeline } from "./timeline";
 
 const ALL = "전체";
 
+const normalize = (text: string) => text.normalize("NFC").toLowerCase();
+
+/** 띄어 쓴 단어를 모두 포함하는지 확인합니다. 시트 쪽 띄어쓰기는 무시합니다. */
+function matchesQuery(project: Project, query: string) {
+  const { title, summary, aiTools, techStack } = project;
+  const text = normalize([title, summary, ...aiTools, ...techStack].join("\n")).replace(/ /g, "");
+  return normalize(query)
+    .split(/\s+/)
+    .every((word) => text.includes(word));
+}
+
 export function ProjectExplorer({ projects }: { projects: Project[] }) {
   const [category, setCategory] = useState<string>(ALL);
   const [status, setStatus] = useState<string>(ALL);
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Project | null>(null);
 
   const visible = projects.filter(
     (project) =>
       (category === ALL || project.category === category) &&
-      (status === ALL || project.status === status),
+      (status === ALL || project.status === status) &&
+      matchesQuery(project, query),
   );
 
   function reset() {
     setCategory(ALL);
     setStatus(ALL);
+    setQuery("");
   }
 
   return (
@@ -71,9 +85,23 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               </button>
             ))}
           </div>
-          <p aria-live="polite" className="text-sm text-soft tabular-nums">
-            기록 {visible.length}개
-          </p>
+          <div className="flex w-full items-center gap-4 md:w-auto">
+            <p
+              aria-live="polite"
+              className="order-last shrink-0 text-sm text-soft tabular-nums md:order-first"
+            >
+              기록 {visible.length}개
+            </p>
+            {/* 모바일 글자 크기가 16px보다 작으면 iOS가 입력할 때 화면을 확대합니다. */}
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              aria-label="제목, 요약, 사용 도구로 검색"
+              placeholder="제목·요약·AI 도구 검색"
+              className="h-10 w-full min-w-0 rounded-full border border-line bg-surface px-4 text-base placeholder:text-soft md:w-60 md:text-sm"
+            />
+          </div>
         </div>
 
         {visible.length > 0 ? (
@@ -94,7 +122,7 @@ export function ProjectExplorer({ projects }: { projects: Project[] }) {
               onClick={reset}
               className="mt-4 cursor-pointer text-sm font-semibold underline underline-offset-4"
             >
-              필터 초기화
+              검색·필터 초기화
             </button>
           </div>
         )}

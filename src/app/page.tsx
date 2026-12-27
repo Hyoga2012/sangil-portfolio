@@ -1,6 +1,7 @@
 import { ImpactDashboard } from "@/components/impact-dashboard";
 import { ProfileSummary } from "@/components/profile-summary";
 import { ProjectExplorer } from "@/components/project-explorer";
+import { SiteFooter } from "@/components/site-footer";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getProjects } from "@/lib/get-projects";
 
@@ -11,7 +12,7 @@ export default async function Home() {
   const { projects, source } = await getProjects();
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+    <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8">
       <header className="flex items-start justify-between gap-6 pt-12 pb-10 sm:pt-20 sm:pb-14">
         <div>
           <h1 className="text-3xl leading-tight font-bold tracking-tight sm:text-5xl">
@@ -49,6 +50,8 @@ export default async function Home() {
           </p>
         )}
       </main>
+
+      <SiteFooter projects={projects} />
     </div>
   );
 }
