@@ -15,6 +15,7 @@ export type Status = (typeof STATUSES)[number];
 export type Project = {
   /** React key. 시트의 id가 비었거나 중복돼도 안전하도록 행 번호를 포함합니다. */
   key: string;
+  id: string;
   title: string;
   /** 목록에 없는 값이면 시트에 적힌 그대로 유지됩니다. */
   category: string;

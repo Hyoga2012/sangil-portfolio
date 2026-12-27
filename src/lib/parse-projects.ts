@@ -70,6 +70,7 @@ export function parseProjects(csv: string): Project[] {
     .filter(({ get }) => isTrue(get("is_public")) && get("title"))
     .map(({ index, get }): Project => ({
       key: `${get("id")}-${index}`,
+      id: get("id"),
       title: get("title"),
       category: matchKnown(get("category"), CATEGORIES),
       status: matchKnown(get("status"), STATUSES),

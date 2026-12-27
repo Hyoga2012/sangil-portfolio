@@ -14,7 +14,7 @@ const GRADIENTS: Record<Category, string> = {
 
 const DEFAULT_GRADIENT = "from-zinc-700 via-zinc-800 to-zinc-950";
 
-const gradientOf = (category: string) => GRADIENTS[category as Category] ?? DEFAULT_GRADIENT;
+export const gradientOf = (category: string) => GRADIENTS[category as Category] ?? DEFAULT_GRADIENT;
 
 /** 부모가 relative와 크기를 정하고, 썸네일은 그 영역을 가득 채웁니다. */
 export function Thumbnail({ project, large = false }: { project: Project; large?: boolean }) {
