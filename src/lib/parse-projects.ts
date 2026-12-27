@@ -7,7 +7,10 @@ const REQUIRED_COLUMNS = ["title", "is_public"];
 
 /** 띄어쓰기와 가운뎃점 종류(·, ㆍ, ・)가 달라도 같은 값으로 취급합니다. */
 const looseKey = (value: string) =>
-  value.normalize("NFC").replace(/[\s·ㆍ・‧•]/g, "").toLowerCase();
+  value
+    .normalize("NFC")
+    .replace(/[\s·ㆍ・‧•]/g, "")
+    .toLowerCase();
 
 function matchKnown(value: string, known: readonly string[]) {
   const key = looseKey(value);
@@ -47,7 +50,11 @@ export function parseProjects(csv: string): Project[] {
   const { data, meta } = Papa.parse<Row>(csv, {
     header: true,
     skipEmptyLines: "greedy",
-    transformHeader: (header) => header.replace(/^\uFEFF/, "").trim().toLowerCase(),
+    transformHeader: (header) =>
+      header
+        .replace(/^\uFEFF/, "")
+        .trim()
+        .toLowerCase(),
   });
 
   const missing = REQUIRED_COLUMNS.filter((column) => !meta.fields?.includes(column));
@@ -61,29 +68,25 @@ export function parseProjects(csv: string): Project[] {
   return data
     .map((row, index) => ({ index, get: (column: string) => row[column]?.trim() ?? "" }))
     .filter(({ get }) => isTrue(get("is_public")) && get("title"))
-    .map(
-      ({ index, get }): Project => ({
-        key: `${get("id")}-${index}`,
-        title: get("title"),
-        category: matchKnown(get("category"), CATEGORIES),
-        status: matchKnown(get("status"), STATUSES),
-        progress: toProgress(get("progress")),
-        featured: isTrue(get("featured")),
-        aiTools: toList(get("ai_tools")),
-        techStack: toList(get("tech_stack")),
-        summary: get("summary"),
-        whyIntent: get("why_intent"),
-        howFeatures: get("how_features"),
-        impact: get("impact"),
-        nextStep: get("next_step"),
-        thumbnailUrl: toImageUrl(get("thumbnail_url")),
-        demoUrl: toUrl(get("demo_url")),
-        githubUrl: toUrl(get("github_url")),
-        updatedAt: get("updated_at"),
-      }),
-    )
-    .sort(
-      (a, b) =>
-        Number(b.featured) - Number(a.featured) || dateRank(b.updatedAt) - dateRank(a.updatedAt),
-    );
+    .map(({ index, get }): Project => ({
+      key: `${get("id")}-${index}`,
+      title: get("title"),
+      category: matchKnown(get("category"), CATEGORIES),
+      status: matchKnown(get("status"), STATUSES),
+      progress: toProgress(get("progress")),
+      featured: isTrue(get("featured")),
+      aiTools: toList(get("ai_tools")),
+      techStack: toList(get("tech_stack")),
+      summary: get("summary"),
+      whyIntent: get("why_intent"),
+      howFeatures: get("how_features"),
+      impact: get("impact"),
+      nextStep: get("next_step"),
+      thumbnailUrl: toImageUrl(get("thumbnail_url")),
+      demoUrl: toUrl(get("demo_url")),
+      githubUrl: toUrl(get("github_url")),
+      updatedAt: get("updated_at"),
+      updatedRank: dateRank(get("updated_at")),
+    }))
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || b.updatedRank - a.updatedRank);
 }

@@ -32,4 +32,6 @@ export type Project = {
   demoUrl: string;
   githubUrl: string;
   updatedAt: string;
+  /** 정렬·월별 묶음용 숫자(20261227). 날짜가 없거나 읽을 수 없으면 0입니다. */
+  updatedRank: number;
 };

@@ -1,4 +1,5 @@
 import { ImpactDashboard } from "@/components/impact-dashboard";
+import { ProfileSummary } from "@/components/profile-summary";
 import { ProjectExplorer } from "@/components/project-explorer";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { getProjects } from "@/lib/get-projects";
@@ -33,7 +34,10 @@ export default async function Home() {
           </p>
         )}
 
-        <ImpactDashboard projects={projects} />
+        <div className="grid gap-3 sm:gap-4">
+          <ProfileSummary />
+          <ImpactDashboard projects={projects} />
+        </div>
 
         {projects.length > 0 ? (
           <ProjectExplorer projects={projects} />
