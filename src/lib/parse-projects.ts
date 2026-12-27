@@ -33,6 +33,9 @@ function toProgress(value: string) {
 /** http(s) 주소만 허용해 javascript: 같은 링크가 들어오지 않게 합니다. */
 const toUrl = (value: string) => (/^https?:\/\//i.test(value) ? value : "");
 
+/** 외부 주소와 함께 public 폴더 기준 경로("/thumbnails/p01.png")도 허용합니다. */
+const toImageUrl = (value: string) => (/^\/(?!\/)/.test(value) ? value : toUrl(value));
+
 /** "2026-12-01", "2026. 12. 1" 등을 정렬 가능한 숫자로 바꿉니다. */
 function dateRank(value: string) {
   const match = value.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
@@ -73,7 +76,7 @@ export function parseProjects(csv: string): Project[] {
         howFeatures: get("how_features"),
         impact: get("impact"),
         nextStep: get("next_step"),
-        thumbnailUrl: toUrl(get("thumbnail_url")),
+        thumbnailUrl: toImageUrl(get("thumbnail_url")),
         demoUrl: toUrl(get("demo_url")),
         githubUrl: toUrl(get("github_url")),
         updatedAt: get("updated_at"),

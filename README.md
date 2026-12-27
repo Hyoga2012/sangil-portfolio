@@ -32,7 +32,14 @@ CSV 주소를 아는 사람은 `is_public`이 `FALSE`인 행도 볼 수 있습�
 | `progress` | `80` 또는 `80%` |
 | `featured`, `is_public` | `TRUE` / `FALSE` |
 | `ai_tools`, `tech_stack` | 쉼표로 구분 |
-| `thumbnail_url`, `demo_url`, `github_url` | `http(s)://`로 시작하는 주소 |
+| `thumbnail_url` | `/thumbnails/p01.png` 또는 `https://` 이미지 주소 (비우면 그라데이션 카드) |
+| `demo_url`, `github_url` | `http(s)://`로 시작하는 주소 |
+
+## 썸네일
+
+이미지를 `public/thumbnails/`에 넣고 시트의 `thumbnail_url`에 `/thumbnails/p01.png`처럼 적습니다. `public`은 경로에 쓰지 않으며, 배포 환경에서는 대소문자와 확장자까지 같아야 합니다.
+
+이미지 파일은 시트와 달리 커밋 후 재배포해야 사이트에 올라갑니다. 파일이 없거나 주소가 깨지면 그라데이션 카드로 대체됩니다.
 
 ## 배포
 

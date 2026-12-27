@@ -45,11 +45,9 @@ export function ProjectModal({ project, onClose }: Props) {
       </button>
 
       <div className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain">
-        {project.thumbnailUrl && (
-          <div className="relative h-52 sm:h-72">
-            <Thumbnail project={project} large />
-          </div>
-        )}
+        <div className="relative h-52 sm:h-72">
+          <Thumbnail project={project} large />
+        </div>
 
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pr-10 text-sm text-soft">

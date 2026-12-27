@@ -47,7 +47,6 @@ export function Thumbnail({ project, large = false }: { project: Project; large?
           <span className="size-2 rounded-full bg-zinc-600" />
           <span className="ml-2 h-3.5 flex-1 rounded-sm bg-zinc-700" />
         </div>
-        {/* 시트에 어떤 도메인의 이미지가 들어올지 알 수 없어 next/image 대신 img를 사용합니다. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           // 하이드레이션 전에 이미 실패한 이미지는 onError가 발생하지 않아 ref에서도 확인합니다.
@@ -55,7 +54,9 @@ export function Thumbnail({ project, large = false }: { project: Project; large?
             if (img?.complete && img.naturalWidth === 0) setFailedUrl(url);
           }}
           src={url}
-          alt={`${project.title} 화면`}
+          // 제목이 바로 옆에 있어 장식 이미지로 둡니다. alt가 비어 있으면 폴백으로 바뀌기 전에도
+          // 브라우저가 깨진 이미지 아이콘을 그리지 않습니다.
+          alt=""
           onError={() => setFailedUrl(url)}
           className="min-h-0 w-full flex-1 object-cover object-top"
         />
